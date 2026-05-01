@@ -1,0 +1,15 @@
+@{
+    ViewData["Title"] = "Помилка";
+}
+
+<div class="glass-card" style="max-width: 600px; margin: 4rem auto; text-align: center;">
+    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 1rem;">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+    </svg>
+    <h2 style="color: var(--danger); margin-bottom: 1rem;">Помилка в опрацюванні запиту</h2>
+    <p style="color: var(--text-secondary); margin-bottom: 2rem;">На жаль, під час обробки вашого запиту сталася непередбачувана помилка. Будь ласка, спробуйте пізніше або зверніться до адміністратора.</p>
+    
+    <a asp-controller="Car" asp-action="Index" class="btn btn-primary">Повернутися на головну</a>
+</div>

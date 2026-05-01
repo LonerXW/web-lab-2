@@ -1,0 +1,49 @@
+@model IEnumerable<CarParkWebApp.Models.Car>
+
+@{
+    ViewData["Title"] = "Автомобілі";
+}
+
+<div class="page-title">
+    <h2>Список Автомобілів</h2>
+    <a asp-action="Create" class="btn btn-primary">
+        + Додати Автомобіль
+    </a>
+</div>
+
+<div class="glass-card">
+    @if (!Model.Any())
+    {
+        <p>Немає записів для відображення.</p>
+    }
+    else
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th>Модель</th>
+                    <th>Рік випуску</th>
+                    <th>Ціна</th>
+                    <th>Виробник</th>
+                    <th>Дії</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Model</td>
+                        <td>@item.Year</td>
+                        <td>$@item.Price.ToString("N0")</td>
+                        <td>@item.Manufacturer?.Name</td>
+                        <td class="actions">
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-secondary">Редагувати</a>
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-secondary">Деталі</a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger">Видалити</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

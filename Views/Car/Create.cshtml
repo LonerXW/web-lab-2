@@ -1,0 +1,49 @@
+@model CarParkWebApp.Models.Car
+
+@{
+    ViewData["Title"] = "Додати Автомобіль";
+}
+
+<div class="page-title">
+    <h2>Додати новий автомобіль</h2>
+</div>
+
+<div class="glass-card" style="max-width: 600px; margin: 0 auto;">
+    <form asp-action="Create">
+        <div asp-validation-summary="ModelOnly" class="text-danger" style="margin-bottom: 1rem;"></div>
+        <div class="form-group">
+            <label asp-for="Model"></label>
+            <input asp-for="Model" class="form-control" />
+            <span asp-validation-for="Model" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Year"></label>
+            <input asp-for="Year" class="form-control" />
+            <span asp-validation-for="Year" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Price"></label>
+            <input asp-for="Price" class="form-control" type="number" step="0.01" />
+            <span asp-validation-for="Price" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="ManufacturerId"></label>
+            <select asp-for="ManufacturerId" class="form-control" asp-items="ViewBag.ManufacturerId">
+                <option value="">-- Оберіть виробника --</option>
+            </select>
+            <span asp-validation-for="ManufacturerId" class="text-danger"></span>
+        </div>
+
+        <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+            <input type="submit" value="Зберегти" class="btn btn-primary" />
+            <a asp-action="Index" class="btn btn-secondary">Скасувати</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

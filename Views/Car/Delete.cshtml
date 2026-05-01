@@ -1,0 +1,43 @@
+@model CarParkWebApp.Models.Car
+
+@{
+    ViewData["Title"] = "Видалити Автомобіль";
+}
+
+<div class="page-title">
+    <h2>Видалити автомобіль</h2>
+</div>
+
+<div class="glass-card" style="max-width: 800px; margin: 0 auto;">
+    <div style="background-color: rgba(239, 68, 68, 0.1); border: 1px solid var(--danger); padding: 1rem; border-radius: 0.5rem; margin-bottom: 2rem;">
+        <h3 style="color: #fca5a5; margin: 0 0 0.5rem 0;">Увага!</h3>
+        <p style="margin: 0; color: #fecaca;">Ви дійсно хочете видалити цей автомобіль? Цю дію неможливо скасувати.</p>
+    </div>
+
+    @if (ViewData["ErrorMessage"] != null)
+    {
+        <div class="text-danger" style="margin-bottom: 1rem; padding: 0.5rem; background-color: rgba(255,0,0,0.1); border-radius: 0.25rem;">
+            @ViewData["ErrorMessage"]
+        </div>
+    }
+
+    <dl class="row">
+        <dt>Модель</dt>
+        <dd>@Model.Model</dd>
+
+        <dt>Рік випуску</dt>
+        <dd>@Model.Year</dd>
+
+        <dt>Ціна</dt>
+        <dd>$@Model.Price.ToString("N0")</dd>
+
+        <dt>Виробник</dt>
+        <dd>@Model.Manufacturer?.Name</dd>
+    </dl>
+
+    <form asp-action="Delete" style="margin-top: 2rem; display: flex; gap: 1rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Підтвердити видалення" class="btn btn-danger" />
+        <a asp-action="Index" class="btn btn-secondary">Скасувати</a>
+    </form>
+</div>
